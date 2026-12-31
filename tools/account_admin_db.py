@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import unicodedata
+from urllib.parse import unquote, urlparse
 
 import psycopg
 
@@ -17,6 +18,19 @@ _DATABASE_SETTINGS: dict[str, str] | None = None
 
 
 def java_database_settings() -> dict[str, str]:
+    configured_url = os.getenv("OPENMMO_DB_URL")
+    if configured_url:
+        parsed = urlparse(configured_url[5:] if configured_url.startswith("jdbc:") else configured_url)
+        if parsed.scheme != "postgresql" or not parsed.hostname or not parsed.path.strip("/"):
+            raise RuntimeError("OPENMMO_DB_URL 必须是有效的 PostgreSQL JDBC URL")
+        return {
+            "host": parsed.hostname,
+            "port": str(parsed.port or 5432),
+            "dbname": unquote(parsed.path.lstrip("/")),
+            "user": os.getenv("OPENMMO_DB_USER") or unquote(parsed.username or "openmmo"),
+            "password": os.getenv("OPENMMO_DB_PASSWORD") or unquote(parsed.password or "12345678"),
+        }
+
     pattern = re.compile(
         r'''new\s+Database\(\s*"jdbc:postgresql://(?P<host>[^:/"]+)(?::(?P<port>\d+))?/(?P<dbname>[^"]+)"\s*,\s*"(?P<user>[^"]+)"\s*,\s*"(?P<password>(?:\\.|[^"])*)"\s*\)''',
         re.DOTALL,
@@ -39,7 +53,13 @@ def java_database_settings() -> dict[str, str]:
                 "user": match.group("user"),
                 "password": match.group("password").replace('\\"', '"').replace('\\\\', '\\'),
             }
-    return {}
+    return {
+        "host": "127.0.0.1",
+        "port": "5432",
+        "dbname": "mmo_db",
+        "user": os.getenv("OPENMMO_DB_USER") or "openmmo",
+        "password": os.getenv("OPENMMO_DB_PASSWORD") or "12345678",
+    }
 
 
 def database_settings() -> dict[str, str]:
@@ -55,8 +75,7 @@ def database_settings() -> dict[str, str]:
         }
     if not _DATABASE_SETTINGS["password"]:
         raise RuntimeError(
-            "未找到数据库密码：请检查 Java Main.java 中的 Database 配置，"
-            "或设置 DB_PASSWORD 环境变量"
+            "未找到数据库密码：请设置 OPENMMO_DB_PASSWORD 或 DB_PASSWORD 环境变量"
         )
     return _DATABASE_SETTINGS
 

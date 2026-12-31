@@ -24,7 +24,9 @@ py -m pip install -r tools/requirements.txt
 
 ## 配置与启动
 
-工具会优先读取环境变量 `DB_HOST`、`DB_PORT`、`DB_NAME`、`DB_USER`、`DB_PASSWORD`。如果这些变量没有设置，它会自动读取现有 `server.login/Main.java` 中的 `new Database(...)` 配置（找不到时再读取 `server.game/Main.java`），所以不需要把数据库密码重复写入 Python 文件。
+工具优先读取 `DB_HOST`、`DB_PORT`、`DB_NAME`、`DB_USER`、`DB_PASSWORD`；
+也支持服务端使用的 `OPENMMO_DB_URL`、`OPENMMO_DB_USER` 和 `OPENMMO_DB_PASSWORD`。
+未设置时使用本机 Compose 数据库默认值（`127.0.0.1:5432/mmo_db`、`openmmo`）。
 
 PowerShell 启动示例：
 

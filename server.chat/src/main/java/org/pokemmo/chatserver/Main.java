@@ -18,11 +18,7 @@ public class Main {
         TlsProtocol tlsProtocol = new TlsProtocol(
                 new RootKeyLoader(new File("./chat.public"), new File("./chat.private"))
         );
-        Database database = new Database(
-                "jdbc:postgresql://45.125.45.164:35432/postgres",
-                "postgres",
-                "Lm040810."
-        );
+        Database database = Database.fromEnvironment();
         ChatProtocol chatProtocol = new ChatProtocol(
                 new ChatServerService(database),
                 new ServerService(database),

@@ -4,7 +4,13 @@
 
 `db` 模块提供 PostgreSQL JDBC 连接池、jOOQ 生成代码和初始化 schema。业务模块通过 `org.pokemmo.db.Database#ctx()` 获取 jOOQ `DSLContext`；每次查询从 HikariCP 连接池借用连接并在执行后归还，不再长期复用单条 JDBC 连接。
 
-三个服务入口继续使用现有远程 PostgreSQL 配置。
+三个服务入口通过 `Database.fromEnvironment()` 读取 `OPENMMO_DB_URL`、
+`OPENMMO_DB_USER` 和 `OPENMMO_DB_PASSWORD`。未设置时使用本机
+`jdbc:postgresql://127.0.0.1:5432/mmo_db`、用户 `openmmo` 和与 `compose.yml`
+一致的本地开发密码。可通过环境变量覆盖为联网部署的数据库，不把线上凭据提交到源码。
+`run-offline.ps1` 只启动本机 PostgreSQL，并在数据库就绪后启动登录服和游戏服。
+首次使用空数据库卷时，PostgreSQL 镜像自动执行 `db/schemas/init.sql`；命名卷
+`openmmo-postgres-data` 保留账号、角色及游戏存档。
 连接池会校验空闲连接、定期保活并淘汰超过生命周期的连接，因此 PostgreSQL 重启或网络连接被回收后可自动建立新连接。
 
 ## 2. Schema 主要对象

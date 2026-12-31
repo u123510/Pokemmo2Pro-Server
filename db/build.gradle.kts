@@ -11,6 +11,9 @@ repositories {
 }
 
 dependencies {
+    testImplementation(platform("org.junit:junit-bom:5.10.3"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+
     jooqCodegen("org.postgresql:postgresql:42.7.3")
     jooqCodegen("org.jooq:jooq-meta-extensions:3.19.13")
     jooqCodegen("org.jooq:jooq-postgres-extensions:3.19.13")
@@ -27,6 +30,11 @@ dependencies {
     compileOnly("org.projectlombok:lombok:1.18.34")
     annotationProcessor("org.projectlombok:lombok:1.18.34")
 }
+
+tasks.test {
+    useJUnitPlatform()
+}
+
 jooq {
     configuration {
         val host = "localhost"

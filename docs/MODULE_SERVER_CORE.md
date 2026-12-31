@@ -8,7 +8,7 @@
 - `Protocol`、`Packet`、`BufferedPacket` 和 `DataFlow` 抽象；
 - 帧编解码、封包编解码、日志、超时、压缩和 TLS；
 - Guice 注入的 Session 和服务生命周期；
-- Redis 连接工具和跨服务聊天数据结构；
+- 可选 Redis 连接工具和跨服务聊天数据结构；本地单机默认关闭 Redis；
 - 通用语言、聊天和 IP 工具。
 
 ## 2. 服务启动

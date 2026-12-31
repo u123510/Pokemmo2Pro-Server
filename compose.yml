@@ -2,7 +2,9 @@ services:
   db:
     build: ./db
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - openmmo-postgres-data:/var/lib/postgresql/data
     environment:
       POSTGRES_DB: mmo_db
       POSTGRES_USER: openmmo
@@ -10,6 +12,9 @@ services:
   dbadmin:
     image: adminer
     ports:
-      - "5050:8080"
+      - "127.0.0.1:5050:8080"
     depends_on:
       - db
+
+volumes:
+  openmmo-postgres-data:

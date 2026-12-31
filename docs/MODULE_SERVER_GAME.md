@@ -8,11 +8,14 @@
 2. `Database`、`ServerService`、`GameServerService`；
 3. `SnowflakeIdGenerator`；
 4. `ScriptManager`，加载九类资源目录（包含各地区野外遭遇表）；
-5. `RedisUtil`；
+5. 可选的 `RedisUtil`（本地单机配置关闭 Redis）；
 6. `GameProtocol`；
 7. `Server(7777, ...)`。
 
-当前入口内存在数据库连接地址、用户名和密码，属于部署风险，后续应迁移到环境变量或配置文件。
+数据库连接由 `Database.fromEnvironment()` 读取 `OPENMMO_DB_URL`、
+`OPENMMO_DB_USER` 和 `OPENMMO_DB_PASSWORD`，默认连接本机 Compose PostgreSQL。
+本地启动不要求 Redis；`OPENMMO_REDIS_ENABLED=true` 才会启用跨服聊天队列。
+角色、宝可梦、道具和剧情状态由现有领域服务直接写入 PostgreSQL；Compose 命名卷保留存档。
 
 ## 2. GameProtocol
 
