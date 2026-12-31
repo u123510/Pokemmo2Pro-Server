@@ -1,6 +1,6 @@
 # OpenMMO Java Package 职责说明
 
-本文档为每个 Java package 记录职责和主要类型。当前生产源码静态扫描覆盖 **95 个 package、812 个 Java 源文件**，另有 18 个 JUnit 测试文件；本次同步宝可梦中心护士原生治疗流程。文件数量与完整文件路径见 [`SOURCE_FILE_INDEX.md`](SOURCE_FILE_INDEX.md)；模块级架构见各 `MODULE_*.md`。生成代码包只记录使用边界，不建议直接修改。
+本文档为每个 Java package 记录职责和主要类型。当前生产源码静态扫描覆盖 **95 个 package、812 个 Java 源文件**，另有 23 个 JUnit 测试文件。文件数量与完整文件路径见 [`SOURCE_FILE_INDEX.md`](SOURCE_FILE_INDEX.md)；模块级架构见各 `MODULE_*.md`。生成代码包只记录使用边界，不建议直接修改。
 
 ## server
 

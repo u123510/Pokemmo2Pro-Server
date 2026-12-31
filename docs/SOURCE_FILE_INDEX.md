@@ -2,6 +2,10 @@
 
 此文件覆盖当前工作区中各模块的 Java、Kotlin、SQL、JSON/JSONC、XML 和 properties 文件。它是“读过哪些代码、后续应该去哪里改”的导航，不复制源码正文；具体职责见各模块文档。
 
+## 根目录启动入口
+
+- [run-offline.ps1](../run-offline.ps1)：启动本机 PostgreSQL、等待就绪并启动登录服和游戏服，见 [离线单机启动](../README.MD#离线单机启动)
+
 ## 管理工具
 
 - [tools/account_admin.py](../tools/account_admin.py)
@@ -64,7 +68,7 @@
 
 ## server
 
-文件数量：44。Java + resources。
+文件数量：45。Java + resources（含测试）。
 
 - [server/src/main/java/org/server/BufferedPacket.java](../server/src/main/java/org/server/BufferedPacket.java)
 - [server/src/main/java/org/server/bytes/ByteBufDelegator.java](../server/src/main/java/org/server/bytes/ByteBufDelegator.java)
@@ -111,9 +115,13 @@
 - [server/src/main/java/org/server/util/TransportMethod.java](../server/src/main/java/org/server/util/TransportMethod.java)
 - [server/src/main/java/org/server/util/UuidUtils.java](../server/src/main/java/org/server/util/UuidUtils.java)
 
+### Redis 离线模式测试
+
+- [server/src/test/java/org/server/redis/RedisConfigTest.java](../server/src/test/java/org/server/redis/RedisConfigTest.java)
+
 ## server.game
 
-文件数量：692。Java（含 19 个 JUnit 测试文件）+ resources + 模块配置。
+文件数量：693。Java（含 21 个 JUnit 测试文件）+ resources + 模块配置。
 
 合众死亡存盘点配置和运行时接口见 [UNOVA_DEATH_SAVE.md](UNOVA_DEATH_SAVE.md)：
 
@@ -865,6 +873,7 @@
 - [server.game/src/test/java/org/pokemmo/gameserver/game/story/PalletStoryTest.java](../server.game/src/test/java/org/pokemmo/gameserver/game/story/PalletStoryTest.java)
 - [server.game/src/test/java/org/pokemmo/gameserver/game/story/OakParcelStoryTest.java](../server.game/src/test/java/org/pokemmo/gameserver/game/story/OakParcelStoryTest.java)
 - [server.game/src/test/java/org/pokemmo/gameserver/services/story/OakParcelStoreTest.java](../server.game/src/test/java/org/pokemmo/gameserver/services/story/OakParcelStoreTest.java)
+- [server.game/src/test/java/org/pokemmo/gameserver/services/character/DeathSaveStoreIntegrationTest.java](../server.game/src/test/java/org/pokemmo/gameserver/services/character/DeathSaveStoreIntegrationTest.java)
 - [server.game/src/test/java/org/pokemmo/gameserver/game/story/ViridianCatchStoryTest.java](../server.game/src/test/java/org/pokemmo/gameserver/game/story/ViridianCatchStoryTest.java)
 - [server.game/src/test/java/org/pokemmo/gameserver/services/story/ViridianCatchStoreTest.java](../server.game/src/test/java/org/pokemmo/gameserver/services/story/ViridianCatchStoreTest.java)
 
@@ -910,7 +919,7 @@
 
 ## db
 
-文件数量：84。Java + schema。
+文件数量：85。Java + schema。
 
 - [db/删库.sql](../db/删库.sql)
 - [db/build/resources/main/mapper/AccountMapper.xml](../db/build/resources/main/mapper/AccountMapper.xml)
@@ -924,6 +933,7 @@
 - [db/schemas/init.sql](../db/schemas/init.sql)
 - [db/schemas/migrate_unova_death_save.sql](../db/schemas/migrate_unova_death_save.sql)
 - [db/src/main/java/org/pokemmo/db/Database.java](../db/src/main/java/org/pokemmo/db/Database.java)
+- [db/src/test/java/org/pokemmo/db/DatabaseSettingsTest.java](../db/src/test/java/org/pokemmo/db/DatabaseSettingsTest.java)
 - [db/src/main/java/org/pokemmo/db/jooq/DefaultCatalog.java](../db/src/main/java/org/pokemmo/db/jooq/DefaultCatalog.java)
 - [db/src/main/java/org/pokemmo/db/jooq/Keys.java](../db/src/main/java/org/pokemmo/db/jooq/Keys.java)
 - [db/src/main/java/org/pokemmo/db/jooq/Public.java](../db/src/main/java/org/pokemmo/db/jooq/Public.java)
@@ -1010,6 +1020,7 @@
 ## 根目录关键文件
 
 - [README.MD](../README.MD)
+- [run-offline.ps1](../run-offline.ps1)
 - [settings.gradle.kts](../settings.gradle.kts)
 - [compose.yml](../compose.yml)
 - [game.public](../game.public)

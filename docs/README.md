@@ -4,6 +4,7 @@
 
 ## 项目结构
 
+- [离线单机启动](../README.MD#离线单机启动)
 - [项目架构总览](PROJECT_ARCHITECTURE.md)
 - [源码与配置文件索引](SOURCE_FILE_INDEX.md)
 - [Java 包索引](PACKAGE_INDEX.md)

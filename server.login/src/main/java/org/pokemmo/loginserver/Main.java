@@ -21,11 +21,7 @@ public class Main {
     TlsProtocol tlsProtocol = new TlsProtocol(
         new RootKeyLoader(new File("./game.public"), new File("./game.private"))
     );
-    Database database = new Database(
-            "jdbc:postgresql://45.125.45.164:35432/postgres",
-            "postgres",
-            "Lm040810."
-    );
+    Database database = Database.fromEnvironment();
     LoginProtocol loginProtocol = new LoginProtocol(
         new LoginService(database),
         new ServerService(database),

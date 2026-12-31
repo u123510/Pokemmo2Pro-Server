@@ -10,14 +10,40 @@ import org.jooq.impl.DefaultConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Map;
 import java.util.Objects;
 
 /** Shared PostgreSQL access backed by a connection pool. */
 public final class Database implements AutoCloseable {
   private static final Logger log = LoggerFactory.getLogger(Database.class);
 
+  private static final String DEFAULT_URL = "jdbc:postgresql://127.0.0.1:5432/mmo_db";
+  private static final String DEFAULT_USER = "openmmo";
+  private static final String DEFAULT_PASSWORD = "12345678";
+
   private final HikariDataSource dataSource;
   private final DSLContext context;
+
+  public static Database fromEnvironment() {
+    ConnectionSettings settings = settingsFrom(System.getenv());
+    return new Database(settings.url(), settings.user(), settings.password());
+  }
+
+  static ConnectionSettings settingsFrom(Map<String, String> environment) {
+    Objects.requireNonNull(environment, "environment");
+    return new ConnectionSettings(
+        setting(environment, "OPENMMO_DB_URL", DEFAULT_URL),
+        setting(environment, "OPENMMO_DB_USER", DEFAULT_USER),
+        setting(environment, "OPENMMO_DB_PASSWORD", DEFAULT_PASSWORD)
+    );
+  }
+
+  private static String setting(Map<String, String> environment, String name, String defaultValue) {
+    String value = environment.get(name);
+    return value == null || value.isBlank() ? defaultValue : value;
+  }
+
+  record ConnectionSettings(String url, String user, String password) {}
 
   public Database(
       String url,

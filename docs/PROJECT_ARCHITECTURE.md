@@ -34,8 +34,11 @@ server.game :7777 <----> PostgreSQL
 server.chat :7778 -----------+
 ```
 
-各服务入口继续使用既有远程 PostgreSQL 配置，并通过 `Database` 内部的 HikariCP 连接池访问数据库。
-连接池会验证、保活并替换失效连接，避免网络抖动后继续复用已关闭的 JDBC 连接。
+登录、游戏和可选聊天服务通过 `Database.fromEnvironment()` 访问共享 PostgreSQL。
+默认地址是本机 Compose 数据库；使用 `OPENMMO_DB_URL`、`OPENMMO_DB_USER`、
+`OPENMMO_DB_PASSWORD` 可切换为联网部署配置。HikariCP 负责连接池和连接保活。
+单机模式只启动登录服、游戏服和本机 PostgreSQL；Redis 默认关闭，跨服聊天为可选功能。
+空数据库卷首次启动自动运行 `db/schemas/init.sql`，命名卷在服务重启后保留游戏存档。
 
 ## 3. 通用网络层
 
@@ -375,7 +378,7 @@ JSONC 中的固定序号用于商店绑定，运行时 Object ID 不落盘。
 
 ## 8. 当前高风险点
 
-- `server.game/Main.java`、`server.login/Main.java` 和相关服务存在硬编码连接配置，部署前需要外置化。
+- 数据库连接信息不再写在服务入口；联网部署仍须配置可访问的 PostgreSQL 与节点地址。
 - `Protocol` 对未注册 opcode 直接抛出异常，客户端发送新封包会关闭连接；新增协议必须先注册并补充 decode。
 - `Session` 的普通入站处理按连接串行执行，避免连续移动封包并发处理造成位置乱序；脚本等待封包使用独立串行队列，不会阻塞移动；发送路径不再固定等待 `20ms`。
 - jOOQ 文件是生成代码，不应直接手改；数据库字段变更后应重新生成。

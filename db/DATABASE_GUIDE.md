@@ -14,7 +14,9 @@
 | 用户 | `openmmo` |
 | Schema | `public` |
 
-连接信息目前直接写在各服务的 `Main.java` 中。生产环境不应继续使用源码中的固定密码，建议改成环境变量或外部配置文件。
+服务入口通过 `Database.fromEnvironment()` 读取 `OPENMMO_DB_URL`、
+`OPENMMO_DB_USER` 和 `OPENMMO_DB_PASSWORD`。默认值对应仓库的本机 Docker Compose 数据库；
+联网部署应由进程环境提供远端连接信息，不要将生产凭据写入源码。
 
 确认当前连接目标：
 
@@ -22,7 +24,7 @@
 SELECT current_database(), current_user, current_schema();
 ```
 
-初始化数据库：
+初始化数据库（首次创建 Compose 命名卷时会自动执行同一份初始化脚本）：
 
 ```powershell
 psql -h 127.0.0.1 -p 5432 -U openmmo -d mmo_db -f "C:\Users\z3407\Desktop\OpenMMO-main\db\schemas\init.sql"
@@ -526,7 +528,7 @@ ORDER BY a.account_id, c.id;
 ## 10. 当前结构的重要注意事项
 
 1. `account.password` 使用无盐 SHA-1，只适合当前兼容性测试，不适合公开生产环境。
-2. 数据库密码目前硬编码在三个服务的 `Main.java` 中，应迁移到环境变量或配置文件。
+2. PostgreSQL 初始化账号仅适用于本地开发；联网部署必须配置自己的数据库凭据和可路由节点地址。
 3. `character.account_id`、`pokemon.trainer_id`、`pokemon.container_id` 和 `owned_item.owner_id` 等关系没有数据库外键，直接删除账号或角色可能留下孤立数据。
 4. `black_list` 仍以 `player_id` 为单列主键，只能保存一条记录；`friend_list` 已改为
    `(player_id, friend_id)` 复合主键。已有数据库必须执行好友表迁移脚本，否则第二名好友会因旧主键冲突。
